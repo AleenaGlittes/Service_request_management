@@ -1,0 +1,50 @@
+const ROLES = Object.freeze({
+  ADMIN: 'ADMIN',
+  EMPLOYEE: 'EMPLOYEE',
+});
+
+const ROLE_VALUES = Object.freeze(Object.values(ROLES));
+
+const PRIORITIES = Object.freeze({
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+});
+
+const PRIORITY_VALUES = Object.freeze(Object.values(PRIORITIES));
+
+const STATUSES = Object.freeze({
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+});
+
+const STATUS_VALUES = Object.freeze(Object.values(STATUSES));
+
+const ALLOWED_STATUS_TRANSITIONS = Object.freeze({
+  [STATUSES.PENDING]: [STATUSES.IN_PROGRESS, STATUSES.CANCELLED],
+  [STATUSES.IN_PROGRESS]: [STATUSES.COMPLETED, STATUSES.CANCELLED],
+  [STATUSES.COMPLETED]: [],
+  [STATUSES.CANCELLED]: [],
+});
+
+const COOKIE_NAME = 'srm_token';
+
+const DEFAULT_PAGE = 1;
+const DEFAULT_LIMIT = 10;
+const MAX_LIMIT = 100;
+
+module.exports = {
+  ROLES,
+  ROLE_VALUES,
+  PRIORITIES,
+  PRIORITY_VALUES,
+  STATUSES,
+  STATUS_VALUES,
+  ALLOWED_STATUS_TRANSITIONS,
+  COOKIE_NAME,
+  DEFAULT_PAGE,
+  DEFAULT_LIMIT,
+  MAX_LIMIT,
+};
